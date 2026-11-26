@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budget Rumah Tangga</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>💰 Budget Rumah Tangga</h1>
+      <p class="subtitle">Catat pemasukan dan pengeluaran Anda</p>
+    </header>
+
+    <div class="balance-card">
+      <div class="balance-label">Saldo Saat Ini</div>
+      <div class="balance-amount" id="balance">Rp 0</div>
+      <div class="balance-breakdown">
+        <span>Pemasukan: <strong id="total-income">Rp 0</strong></span>
+        <span>Pengeluaran: <strong id="total-expense">Rp 0</strong></span>
+      </div>
+    </div>
+
+    <div class="input-section">
+      <div class="input-group">
+        <label>Jenis</label>
+        <select id="type">
+          <option value="income">💵 Pemasukan</option>
+          <option value="expense">💸 Pengeluaran</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label>Kategori</label>
+        <select id="category">
+          <optgroup label="Pemasukan">
+            <option value="gaji">Gaji / Upah</option>
+            <option value="bisnis">Bisnis / Freelance</option>
+            <option value="investasi">Investasi</option>
+            <option value="lainnya">Lainnya</option>
+          </optgroup>
+          <optgroup label="Pengeluaran">
+            <option value="makan">Makan & Minum</option>
+            <option value=" Transport">Transport</option>
+            <option value="tagihan">Tagihan (Listrik, Air, DLL)</option>
+            <option value="belanja">Belanja</option>
+            <option value="hiburan">Hiburan</option>
+            <option value="kesehatan">Kesehatan</option>
+            <option value="lainnya">Lainnya</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label>Jumlah (Rp)</label>
+        <input type="number" id="amount" placeholder="0" min="0" step="1000">
+      </div>
+
+      <div class="input-group">
+        <label>Keterangan (opsional)</label>
+        <input type="text" id="note" placeholder="Misal: Gaji November">
+      </div>
+
+      <button id="add-btn" class="btn-primary">Tambah</button>
+    </div>
+
+    <div class="transactions-section">
+      <h2>Riwayat Transaksi</h2>
+      <div class="transactions-list" id="transactions-list">
+        <p class="empty-state">Belum ada transaksi. Mulai catat sekarang!</p>
+      </div>
+    </div>
+
+    <div class="charts-section">
+      <h2>Ringkasan</h2>
+      <div class="chart-container">
+        <canvas id="expenseChart"></canvas>
+      </div>
+    </div>
+
+    <footer>
+      <p>Budget Rumah Tangga • Semua data tersimpan di browser Anda</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
